@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字心屿 - 陈美琪作品集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #FDFBF8;
+            color: #4A4A4A;
+        }
+        .back-btn {
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+        .slide-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .slide-image {
+            transition: opacity 0.5s ease;
+        }
+        .slide-controls button {
+            backdrop-filter: blur(10px);
+        }
+        .slide-indicator {
+            transition: all 0.3s ease;
+        }
+        .slide-indicator:hover {
+            transform: scale(1.2);
+        }
+
+        /* 标签切换样式 */
+        .tab-btn {
+            color: #6B7280;
+            background: transparent;
+        }
+
+        .tab-btn.active {
+            color: #D5A070;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-btn:hover:not(.active) {
+            color: #9CA3AF;
+        }
+        .tech-tag {
+            transition: all 0.3s ease;
+        }
+        .tech-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <header class="bg-white/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex items-center">
+            <a href="../demo.html" class="back-btn flex items-center text-gray-600 hover:text-[#D5A070] mr-6">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                返回作品集
+            </a>
+            <h1 class="text-xl font-bold text-gray-800">数字心屿</h1>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- 项目标题区域 -->
+        <section class="py-16 bg-gradient-to-br from-amber-50 to-orange-50">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6">数字心屿</h1>
+                <p class="text-xl text-gray-600 mb-4">基于AI的青少年多维疗愈与情感互动平台</p>
+                <div class="flex justify-center items-center space-x-4 text-sm text-gray-500">
+                    <span class="bg-[#D5A070] text-white px-3 py-1 rounded-full">项目负责人</span>
+                    <span>2024年12月</span>
+                    <span>|</span>
+                    <span>全国大学生数字媒体大赛全国三等奖</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目演示展示 -->
+        <section class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">项目演示展示</h2>
+                <div class="max-w-4xl mx-auto">
+                    <!-- 标签切换 -->
+                    <div class="flex justify-center mb-8">
+                        <div class="bg-gray-100 rounded-lg p-1">
+
+                            <button id="video-tab" onclick="switchToVideo()" 
+                                    class="px-6 py-2 rounded-md font-medium transition-colors tab-btn">
+                                主页面、AI绘画、沙盘模块
+                            </button>
+                            <button id="image-tab" onclick="switchToImage()" 
+                                    class="px-6 py-2 rounded-md font-medium transition-colors tab-btn active">  
+                                聊天模块
+                            </button>
+                        </div>
+                    </div>  
+
+                    <!-- 图片展示容器 -->
+                    <div id="image-container" class="block">
+                        <!-- 幻灯片容器 -->
+                        <div class="relative bg-white rounded-lg shadow-lg overflow-hidden">
+                            <!-- 图片展示区域 -->
+                            <div class="relative aspect-video bg-gray-100">
+                                <img id="slide-image" src="../videos/digital-heart-island-demo/人机交互大实验演示_01.png" 
+                                     alt="项目演示" class="w-full h-full object-contain transition-opacity duration-500">
+                                
+                                <!-- 加载指示器 -->
+                                <div id="loading" class="absolute inset-0 flex items-center justify-center bg-gray-100">
+                                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-[#D5A070]"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- 控制按钮 -->
+                            <div class="absolute inset-0 flex items-center justify-between p-4">
+                                <button onclick="previousSlide()" class="bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-colors">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                    </svg>
+                                </button>
+                                <button onclick="nextSlide()" class="bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-colors">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <!-- 播放/暂停按钮 -->
+                            <button id="play-pause-btn" onclick="togglePlayPause()" 
+                                    class="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white rounded-full p-3 transition-colors">
+                                <svg id="play-icon" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                                <svg id="pause-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- 图片指示器 -->
+                        <div class="flex justify-center mt-6 space-x-2">
+                            <div id="indicators" class="flex space-x-2"></div>
+                        </div>
+                        
+                        <!-- 图片信息 -->
+                        <div class="text-center mt-4">
+                            <p id="slide-info" class="text-gray-600">第 1 张 / 共 13 张</p>
+                        </div>
+                    </div>
+
+                    <!-- 视频演示容器 -->
+                    <div id="video-container" class="hidden">
+                        <div class="relative bg-white rounded-lg shadow-lg overflow-hidden">
+                            <video id="project-video" class="w-full aspect-video" controls preload="metadata">
+                                <source src="../videos/digital-heart-island-demo.mp4" type="video/mp4">
+                                您的浏览器不支持视频播放。
+                            </video>
+                        </div>
+                        <div class="text-center mt-4">
+                            <p class="text-gray-600">项目主页与AI绘画模块演示视频</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目概述 -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">项目概述</h2>
+                    <div class="bg-gray-50 p-8 rounded-lg">
+                        <p class="text-gray-600 leading-relaxed text-lg mb-6">
+                            针对青少年情绪表达缺口，开发融合AI绘画、智能对话与多模态情绪识别的线上疗愈系统。通过Live2D虚拟形象进行个性化情感陪伴，为青少年提供一个安全、私密且充满情感共鸣的数字疗愈空间。
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-6 mt-8">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-[#D5A070] mb-2">AI绘画生成</div>
+                                <div class="text-gray-600">集成Stable Diffusion，将抽象情感转化为具象视觉作品</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-[#D5A070] mb-2">智能情感陪伴</div>
+                                <div class="text-gray-600">通过Prompt工程，将讯飞星火大模型塑造为具有同理心的虚拟角色</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技术栈 -->
+        <section class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">技术栈</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <h3 class="text-xl font-semibold text-gray-700 mb-4">AI & 机器学习</h3>
+                            <div class="space-y-2">
+                                <span class="tech-tag bg-sky-100 text-sky-800 px-3 py-1 rounded-full text-sm block">生成式AI</span>
+                                <span class="tech-tag bg-sky-100 text-sky-800 px-3 py-1 rounded-full text-sm block">多模态识别</span>
+                                <span class="tech-tag bg-sky-100 text-sky-800 px-3 py-1 rounded-full text-sm block">情绪分析</span>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-xl font-semibold text-gray-700 mb-4">交互技术</h3>
+                            <div class="space-y-2">
+                                <span class="tech-tag bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm block">Live2D</span>
+                                <span class="tech-tag bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm block">智能对话</h3>
+                                <span class="tech-tag bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm block">触摸反馈</span>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-xl font-semibold text-gray-700 mb-4">开发框架</h3>
+                            <div class="space-y-2">
+                                <span class="tech-tag bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-sm block">Vue.js</span>
+                                <span class="tech-tag bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-sm block">Node.js</span>
+                                <span class="tech-tag bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-sm block">WebRTC</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心功能 -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">核心功能</h2>
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="feature-card bg-gray-50 p-6 rounded-lg">
+                            <div class="w-12 h-12 bg-[#D5A070] rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">AI绘画生成</h3>
+                            <p class="text-gray-600">集成Stable Diffusion，将抽象情感转化为具象视觉作品，为用户提供情绪具象化的疗愈工具。</p>
+                        </div>
+                        
+                        <div class="feature-card bg-gray-50 p-6 rounded-lg">
+                            <div class="w-12 h-12 bg-[#D5A070] rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">智能情感陪伴</h3>
+                            <p class="text-gray-600">通过Prompt工程，将讯飞星火大模型塑造为具有同理心的虚拟角色，提供个性化情绪陪伴。</p>
+                        </div>
+                        
+                        <div class="feature-card bg-gray-50 p-6 rounded-lg">
+                            <div class="w-12 h-12 bg-[#D5A070] rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">Live2D虚拟形象</h3>
+                            <p class="text-gray-600">实现头部追踪、触摸反馈、面部表情实时同步，营造具有亲密感与真实感的数字疗愈空间。</p>
+                        </div>
+                        
+                        <div class="feature-card bg-gray-50 p-6 rounded-lg">
+                            <div class="w-12 h-12 bg-[#D5A070] rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">多模态情绪识别</h3>
+                            <p class="text-gray-600">通过文本、语音和表情输入进行情绪识别，并据此动态调整交互反馈，提供实时个性化体验。</p>
+                        </div>
+                        
+                        <div class="feature-card bg-gray-50 p-6 rounded-lg">
+                            <div class="w-12 h-12 bg-[#D5A070] rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">隐私安全保护</h3>
+                            <p class="text-gray-600">采用端到端加密技术，确保用户情感数据的隐私安全，建立可信赖的疗愈环境。</p>
+                        </div>
+                        
+                        <div class="feature-card bg-gray-50 p-6 rounded-lg">
+                            <div class="w-12 h-12 bg-[#D5A070] rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">个性化推荐</h3>
+                            <p class="text-gray-600">基于用户情感状态和历史数据，智能推荐适合的疗愈内容和互动方式。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目成果 -->
+        <section class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">项目成果</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-gradient-to-r from-[#D5A070] to-orange-400 text-white p-8 rounded-lg text-center">
+                        <h3 class="text-2xl font-bold mb-4">获奖成果</h3>
+                        <p class="text-lg opacity-90">人工智能算法精英专项赛江苏省三等奖 | 全国大学生数字媒体大赛全国三等奖</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mt-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-[#D5A070] mb-2">技术探索</div>
+                            <div class="text-gray-600">AI绘画生成与智能情感陪伴的主题融合</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-[#D5A070] mb-2">社会价值</div>
+                            <div class="text-gray-600">为青少年心理健康提供数字化解决方案</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技术架构 -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">技术架构</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-gray-50 p-8 rounded-lg">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-4">前端技术</h3>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li>• Vue.js 3 + Composition API</li>
+                                    <li>• Live2D Cubism SDK</li>
+                                    <li>• WebRTC 音视频处理</li>
+                                    <li>• Tailwind CSS 样式框架</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-4">后端技术</h3>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li>• Node.js + Express.js</li>
+                                    <li>• 讯飞星火大模型API</li>
+                                    <li>• Stable Diffusion API</li>
+                                    <li>• MongoDB 数据存储</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 返回按钮 -->
+        <section class="py-16 text-center">
+            <a href="../demo.html" class="back-btn inline-flex items-center bg-[#D5A070] text-white px-8 py-3 rounded-lg hover:bg-orange-600 transition-colors">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                返回作品集
+            </a>
+        </section>
+    </main>
+
+    <script>
+        // 幻灯片配置
+        const totalSlides = 13;
+        let currentSlide = 1;
+        let isPlaying = false;
+        let slideInterval;
+
+        // 初始化幻灯片
+        function initSlideshow() {
+            createIndicators();
+            updateSlideInfo();
+            hideLoading();
+        }
+
+        // 创建指示器
+        function createIndicators() {
+            const indicatorsContainer = document.getElementById('indicators');
+            for (let i = 1; i <= totalSlides; i++) {
+                const indicator = document.createElement('button');
+                indicator.className = `w-3 h-3 rounded-full transition-colors ${i === 1 ? 'bg-[#D5A070]' : 'bg-gray-300'}`;
+                indicator.onclick = () => goToSlide(i);
+                indicatorsContainer.appendChild(indicator);
+            }
+        }
+
+        // 更新图片
+        function updateSlide() {
+            const slideImage = document.getElementById('slide-image');
+            const imagePath = `../videos/digital-heart-island-demo/人机交互大实验演示_${String(currentSlide).padStart(2, '0')}.png`;
+            
+            // 显示加载指示器
+            showLoading();
+            
+            // 预加载图片
+            const img = new Image();
+            img.onload = function() {
+                slideImage.src = imagePath;
+                hideLoading();
+            };
+            img.src = imagePath;
+            
+            updateIndicators();
+            updateSlideInfo();
+        }
+
+        // 下一张
+        function nextSlide() {
+            currentSlide = currentSlide >= totalSlides ? 1 : currentSlide + 1;
+            updateSlide();
+        }
+
+        // 上一张
+        function previousSlide() {
+            currentSlide = currentSlide <= 1 ? totalSlides : currentSlide - 1;
+            updateSlide();
+        }
+
+        // 跳转到指定图片
+        function goToSlide(slideNumber) {
+            currentSlide = slideNumber;
+            updateSlide();
+        }
+
+        // 切换播放/暂停
+        function togglePlayPause() {
+            const playIcon = document.getElementById('play-icon');
+            const pauseIcon = document.getElementById('pause-icon');
+            
+            if (isPlaying) {
+                pauseSlideshow();
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+            } else {
+                playSlideshow();
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+            }
+        }
+
+        // 播放幻灯片
+        function playSlideshow() {
+            isPlaying = true;
+            slideInterval = setInterval(nextSlide, 3000); // 3秒切换一次
+        }
+
+        // 暂停幻灯片
+        function pauseSlideshow() {
+            isPlaying = false;
+            clearInterval(slideInterval);
+        }
+
+        // 更新指示器
+        function updateIndicators() {
+            const indicators = document.querySelectorAll('#indicators button');
+            indicators.forEach((indicator, index) => {
+                if (index + 1 === currentSlide) {
+                    indicator.className = 'w-3 h-3 rounded-full bg-[#D5A070] transition-colors';
+                } else {
+                    indicator.className = 'w-3 h-3 rounded-full bg-gray-300 transition-colors';
+                }
+            });
+        }
+
+        // 更新图片信息
+        function updateSlideInfo() {
+            document.getElementById('slide-info').textContent = `第 ${currentSlide} 张 / 共 ${totalSlides} 张`;
+        }
+
+        // 显示加载指示器
+        function showLoading() {
+            document.getElementById('loading').classList.remove('hidden');
+        }
+
+        // 隐藏加载指示器
+        function hideLoading() {
+            document.getElementById('loading').classList.add('hidden');
+        }
+
+        // 标签切换功能
+        function switchToImage() {
+            document.getElementById('image-container').classList.remove('hidden');
+            document.getElementById('video-container').classList.add('hidden');
+            document.getElementById('image-tab').classList.add('active');
+            document.getElementById('video-tab').classList.remove('active');
+            
+            // 暂停视频播放
+            const video = document.getElementById('project-video');
+            if (video) {
+                video.pause();
+            }
+        }
+
+        function switchToVideo() {
+            document.getElementById('image-container').classList.add('hidden');
+            document.getElementById('video-container').classList.remove('hidden');
+            document.getElementById('video-tab').classList.add('active');
+            document.getElementById('image-tab').classList.remove('active');
+            
+            // 暂停幻灯片播放
+            if (isPlaying) {
+                pauseSlideshow();
+                const playIcon = document.getElementById('play-icon');
+                const pauseIcon = document.getElementById('pause-icon');
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+            }
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initSlideshow();
+        });
+    </script>
+</body>
+</html> 

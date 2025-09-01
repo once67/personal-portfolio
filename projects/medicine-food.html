@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药食同源 - 陈美琪作品集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'SimSun', serif;
+            background-color: #f9f6f0;
+            color: #5d4037;
+            background-image: url('../backgrounds/home.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 背景层样式 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(249, 246, 240, 0.7);
+            z-index: -3;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('/backgrounds/paper-texture.jpg') repeat;
+            opacity: 0.05;
+            mix-blend-mode: multiply;
+            z-index: -2;
+        }
+
+        /* 太极图案背景 */
+        .taichi-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 1000px;
+            height: 1000px;
+            background: url('/backgrounds/taichi-pattern.svg') no-repeat center center;
+            background-size: contain;
+            opacity: 0.02;
+            transform: translate(-50%, -50%) rotate(8deg);
+            z-index: -1;
+        }
+
+        /* 玻璃拟态效果 */
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 古风按钮样式 */
+        .ancient-btn {
+            background: linear-gradient(135deg, #8d6e63 0%, #6d4c41 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'SimSun', serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(141, 110, 99, 0.3);
+        }
+
+        .ancient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(141, 110, 99, 0.4);
+        }
+
+        /* 古风卡片样式 */
+        .ancient-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(141, 110, 99, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .ancient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* 古风标题样式 */
+        .ancient-title {
+            color: #5d4037;
+            font-family: 'SimSun', serif;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        /* 古风文本样式 */
+        .ancient-text {
+            color: #795548;
+            font-family: 'SimSun', serif;
+            line-height: 1.6;
+        }
+
+        /* 统一字体样式 */
+        * {
+            font-family: 'SimSun', serif;
+        }
+
+        /* 确保所有文本元素使用统一字体 */
+        h1, h2, h3, h4, h5, h6, p, span, div, button, a {
+            font-family: 'SimSun', serif;
+        }
+
+        /* 技术标签样式 */
+        .tech-tag {
+            background: rgba(141, 110, 99, 0.1);
+            color: #5d4037;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(141, 110, 99, 0.2);
+        }
+
+        .tech-tag:hover {
+            background: rgba(141, 110, 99, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* 视频容器样式 */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .video-placeholder {
+            background: linear-gradient(135deg, #f9f6f0 0%, #e8e0d8 100%);
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5d4037;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px dashed rgba(141, 110, 99, 0.3);
+        }
+
+        .video-placeholder:hover {
+            transform: scale(1.02);
+            border-color: rgba(141, 110, 99, 0.6);
+        }
+
+        /* 返回按钮样式 */
+        .back-btn {
+            transition: all 0.3s ease;
+            color: #5d4037;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+            background: rgba(255, 255, 255, 0.9);
+            color: #8d6e63;
+        }
+
+        /* 功能卡片样式 */
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(141, 110, 99, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #8d6e63, #6d4c41);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* 图标样式 */
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #8d6e63 0%, #6d4c41 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        /* 统计数字样式 */
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #8d6e63;
+            font-family: 'SimSun', serif;
+        }
+
+        .stat-label {
+            color: #795548;
+            font-size: 1rem;
+            font-family: 'SimSun', serif;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .ancient-title {
+                font-size: 1.5rem;
+            }
+            
+            .ancient-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- 背景装饰 -->
+    <div class="taichi-bg"></div>
+
+    <!-- 顶部导航 -->
+    <header class="glassmorphism fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex items-center">
+            <a href="../demo.html" class="back-btn mr-6">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                返回作品集
+            </a>
+            <h1 class="ancient-title text-xl">药食同源</h1>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- 项目标题区域 -->
+        <section class="py-16">
+            <div class="container mx-auto px-6 text-center">
+                <div class="ancient-card max-w-4xl mx-auto">
+                    <h1 class="ancient-title text-4xl md:text-6xl mb-6">药食同源</h1>
+                    <p class="ancient-text text-xl mb-4">可视化与推荐系统</p>
+                    <div class="flex justify-center items-center space-x-4 text-sm">
+                        <span class="tech-tag">项目负责人</span>
+                        <span class="ancient-text">2025年4月</span>
+                        <span class="ancient-text">|</span>
+                        <span class="ancient-text">传统智慧数字化</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目视频展示 -->
+        <section class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="ancient-title text-3xl text-center mb-12">项目演示视频</h2>
+                <div class="video-container">
+                    <div class="video-placeholder" onclick="playVideo()">
+                        <div class="text-center">
+                            <svg class="w-16 h-16 mx-auto mb-4 text-8d6e63" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            <p class="ancient-text">点击播放项目演示视频</p>
+                            <p class="ancient-text text-sm mt-2 opacity-70">建议使用Chrome或Safari浏览器观看</p>
+                        </div>
+                    </div>
+                    <!-- 视频播放器（隐藏状态） -->
+                    <video id="project-video" class="w-full hidden" controls preload="metadata">
+                        <source src="../videos/medicine-food-demo.mp4" type="video/mp4">
+                        <source src="../videos/medicine-food-demo.webm" type="video/webm">
+                        您的浏览器不支持视频播放。
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目概述 -->
+        <section class="py-16">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="ancient-title text-3xl text-center mb-12">项目概述</h2>
+                    <div class="ancient-card">
+                        <p class="ancient-text leading-relaxed text-lg mb-6">
+                            构建集中医药理论、数据挖掘与可视化于一体的健康Web平台，将传统养生智慧转化为直观、个性化的现代健康方案。该项目将晦涩难懂的中医古籍智慧，通过数据标准化与可视化设计，转化为现代人易于理解、可操作的个性化养生工具。
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-6 mt-8">
+                            <div class="text-center">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">中药材数据</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="stat-number">多维度可视化</div>
+                                <div class="stat-label">运用词云图、气泡图、雷达图、桑基图等多种图表呈现信息</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技术栈 -->
+        <section class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="ancient-title text-3xl text-center mb-12">技术栈</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="ancient-card text-center">
+                            <h3 class="ancient-title text-xl mb-4">数据可视化</h3>
+                            <div class="space-y-2">
+                                <span class="tech-tag block">ECharts</span>
+                                <span class="tech-tag block">D3.js</span>
+                                <span class="tech-tag block">桑基图</span>
+                            </div>
+                        </div>
+                        <div class="ancient-card text-center">
+                            <h3 class="ancient-title text-xl mb-4">前端技术</h3>
+                            <div class="space-y-2">
+                                <span class="tech-tag block">Vue.js</span>
+                                <span class="tech-tag block">Element UI</span>
+                                <span class="tech-tag block">响应式设计</span>
+                            </div>
+                        </div>
+                        <div class="ancient-card text-center">
+                            <h3 class="ancient-title text-xl mb-4">算法 & 数据</h3>
+                            <div class="space-y-2">
+                                <span class="tech-tag block">推荐算法</span>
+                                <span class="tech-tag block">五行量化模型</span>
+                                <span class="tech-tag block">数据标准化</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心功能 -->
+        <section class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="ancient-title text-3xl text-center mb-12">核心功能</h2>
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="ancient-title text-xl mb-3">五行量化模型</h3>
+                            <p class="ancient-text">通过量化分析，将"五行、性味、归经、四气"等抽象概念转化为可计算、可分类的数据，为个性化推荐提供科学依据。</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="ancient-title text-xl mb-3">多维度可视化</h3>
+                            <p class="ancient-text">运用多种图表呈现信息：词云图概览功效关键词，气泡图呈现产地分布，雷达图分析营养成分，桑基图展示复杂关系。</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="ancient-title text-xl mb-3">个性化推荐</h3>
+                            <p class="ancient-text">基于"五行量化模型"，结合用户体质和季节因素，进行精准的养生方案推荐，实现传统智慧的现代应用。</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="ancient-title text-xl mb-3">智能搜索</h3>
+                            <p class="ancient-text">支持模糊搜索和语义匹配，用户可以通过功效、症状、药材名称等多种方式快速找到相关信息。</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                            <h3 class="ancient-title text-xl mb-3">知识图谱</h3>
+                            <p class="ancient-text">构建药材、功效、经络之间的复杂关系网络，通过力导向图直观展示中医理论的内在逻辑。</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                            <h3 class="ancient-title text-xl mb-3">健康档案</h3>
+                            <p class="ancient-text">用户可建立个人健康档案，记录体质特征、用药历史，系统据此提供更精准的个性化建议。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技术架构 -->
+        <section class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="ancient-title text-3xl text-center mb-12">技术架构</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="ancient-card">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="ancient-title text-xl mb-4">前端技术</h3>
+                                <ul class="space-y-2 ancient-text">
+                                    <li>• Vue.js 2 + Element UI</li>
+                                    <li>• ECharts 数据可视化</li>
+                                    <li>• D3.js 高级图表</li>
+                                    <li>• 响应式设计</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="ancient-title text-xl mb-4">数据处理</h3>
+                                <ul class="space-y-2 ancient-text">
+                                    <li>• 中医数据标准化</li>
+                                    <li>• 五行量化算法</li>
+                                    <li>• 推荐系统算法</li>
+                                    <li>• 知识图谱构建</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目成果 -->
+        <section class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="ancient-title text-3xl text-center mb-12">项目成果</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="ancient-card bg-gradient-to-r from-8d6e63 to-6d4c41 text-center">
+                        <h3 class="text-2xl font-bold mb-4 text-[#D5A070]">传统智慧数字化</h3>
+                        <p class="text-lg text-[#D5A070] font-semibold">该项目荣获2025年江苏省大学生计算机设计大赛三等奖</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mt-8">
+                        <div class="ancient-card text-center">
+                            <div class="stat-number">五行量化模型</div>
+                            <div class="stat-label">将"五行、性味、归经、四气"等抽象概念转化为可计算数据</div>
+                        </div>
+                        <div class="ancient-card text-center">
+                            <div class="stat-number">多维度可视化</div>
+                            <div class="stat-label">运用词云图、气泡图、雷达图、桑基图等多种图表呈现信息</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 返回按钮 -->
+        <section class="py-16 text-center">
+            <a href="../demo.html" class="ancient-btn inline-flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                返回作品集
+            </a>
+        </section>
+    </main>
+
+    <script>
+        function playVideo() {
+            const videoPlaceholder = document.querySelector('.video-placeholder');
+            const video = document.getElementById('project-video');
+            
+            videoPlaceholder.style.display = 'none';
+            video.classList.remove('hidden');
+            video.play();
+        }
+
+        // 视频播放完成后显示占位符
+        document.getElementById('project-video').addEventListener('ended', function() {
+            const videoPlaceholder = document.querySelector('.video-placeholder');
+            const video = document.getElementById('project-video');
+            
+            video.classList.add('hidden');
+            videoPlaceholder.style.display = 'flex';
+        });
+    </script>
+</body>
+</html> 
